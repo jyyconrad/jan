@@ -230,7 +230,10 @@
     "reportIssue": "报告问题",
     "credits": "致谢",
     "creditsDesc1": "Jan 由 Menlo 团队用 ❤️ 构建。",
-    "creditsDesc2": "特别感谢我们的开源依赖项——尤其是 llama.cpp 和 Tauri——以及我们出色的 AI 社区。"
+    "creditsDesc2": "特别感谢我们的开源依赖项——尤其是 llama.cpp 和 Tauri——以及我们出色的 AI 社区。",
+    "advanced":"高级",
+    "experimentalFeatures":"实验性功能",
+    "experimentalFeaturesDesc":"启用实验性功能。它们可能不稳定或随时更改。"
   },
   "extensions": {
     "title": "扩展"

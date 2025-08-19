@@ -49,6 +49,7 @@ import { useHardware } from '@/hooks/useHardware'
 import { getConnectedServers } from '@/services/mcp'
 import { invoke } from '@tauri-apps/api/core'
 import { useMCPServers } from '@/hooks/useMCPServers'
+import LanguageSwitcher from '@/containers/LanguageSwitcher'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const Route = createFileRoute(route.settings.general as any)({
@@ -260,32 +261,30 @@ function General() {
                   </span>
                 }
               />
-              {!AUTO_UPDATER_DISABLED && (
-                <CardItem
-                  title={t('settings:general.checkForUpdates')}
-                  description={t('settings:general.checkForUpdatesDesc')}
-                  className="flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-y-2"
-                  actions={
-                    <Button
-                      variant="link"
-                      size="sm"
-                      className="p-0"
-                      onClick={handleCheckForUpdate}
-                      disabled={isCheckingUpdate}
-                    >
-                      <div className="cursor-pointer rounded-sm hover:bg-main-view-fg/15 bg-main-view-fg/10 transition-all duration-200 ease-in-out px-2 py-1 gap-1">
-                        {isCheckingUpdate
-                          ? t('settings:general.checkingForUpdates')
-                          : t('settings:general.checkForUpdates')}
-                      </div>
-                    </Button>
-                  }
-                />
-              )}
-              {/* <CardItem
+              <CardItem
+                title={t('settings:general.checkForUpdates')}
+                description={t('settings:general.checkForUpdatesDesc')}
+                className="flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-y-2"
+                actions={
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="p-0"
+                    onClick={handleCheckForUpdate}
+                    disabled={isCheckingUpdate}
+                  >
+                    <div className="cursor-pointer rounded-sm hover:bg-main-view-fg/15 bg-main-view-fg/10 transition-all duration-200 ease-in-out px-2 py-1 gap-1">
+                      {isCheckingUpdate
+                        ? t('settings:general.checkingForUpdates')
+                        : t('settings:general.checkForUpdates')}
+                    </div>
+                  </Button>
+                }
+              />
+              <CardItem
                 title={t('common:language')}
                 actions={<LanguageSwitcher />}
-              /> */}
+              /> 
             </Card>
 
             {/* Data folder */}
@@ -429,10 +428,10 @@ function General() {
               />
             </Card>
             {/* Advanced */}
-            <Card title="Advanced">
+            <Card title={t('settings:general.advanced')}>
               <CardItem
-                title="Experimental Features"
-                description="Enable experimental features. They may be unstable or change at any time."
+                title={t('settings:general.experimentalFeatures')}
+                description={t('settings:general.experimentalFeaturesDesc')}
                 actions={
                   <Switch
                     checked={experimentalFeatures}
