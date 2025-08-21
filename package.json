@@ -60,6 +60,8 @@
   "dependencies": {
     "@janhq/core": "workspace:^",
     "@tanstack/react-virtual": "^3.13.12",
+    "@tauri-apps/plugin-fs": "^2.4.2",
+    "@tauri-apps/plugin-sql": "^2.3.0",
     "download-cli": "^1.1.1"
   }
 }
